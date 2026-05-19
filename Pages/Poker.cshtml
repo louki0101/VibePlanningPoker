@@ -1,0 +1,73 @@
+@page "{sessionId?}"
+@model PlanningPoker.Pages.PokerModel
+@{
+    ViewData["Title"] = $"Poker Session {Model.SessionId}";
+}
+
+<section
+    class="poker-page"
+    data-poker-room="true"
+    data-session-id="@Model.SessionId"
+    data-nickname="@Model.Nickname"
+    data-hub-url="@Url.Content("~/hubs/poker")">
+
+    <div class="poker-room-header text-center">
+        <h1 class="display-5 fw-bold mb-3">Poker Session</h1>
+        <div class="d-flex flex-column flex-sm-row justify-content-center align-items-center gap-2 mb-3">
+            <span class="session-chip">SessionID: <strong>@Model.SessionId</strong></span>
+            <span class="session-chip">Nickname: <strong>@Model.Nickname</strong></span>
+        </div>
+        <p id="sessionStatus" class="text-white-50 mb-0" aria-live="polite">Connecting to the live session...</p>
+    </div>
+
+    <div id="pokerAlert" class="alert alert-danger d-none" role="alert"></div>
+
+    <div class="poker-card mb-4 text-center">
+        <h2 class="h4 mb-3">Cast your vote</h2>
+        <div class="vote-grid mb-4">
+            @foreach (var vote in Model.VoteOptions)
+            {
+                <button type="button" class="btn btn-lg btn-outline-light vote-btn" data-vote="@vote" disabled>@vote</button>
+            }
+        </div>
+
+        <div class="poker-room-actions d-flex flex-column flex-sm-row justify-content-center gap-2">
+            <button id="revealVotesButton" type="button" class="btn btn-lg btn-secondary fw-bold border-white bg-white text-dark" disabled>
+                Reveal Votes
+            </button>
+            <button id="resetVotesButton" type="button" class="btn btn-lg btn-outline-light fw-bold" disabled>
+                Reset Votes
+            </button>
+        </div>
+    </div>
+
+    <div class="poker-card participant-board">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+            <div>
+                <h2 class="h4 mb-1">Session participants</h2>
+                <p class="text-white-50 mb-0">Votes stay hidden until someone reveals the room.</p>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th scope="col">Client</th>
+                        <th scope="col" class="text-end">Vote</th>
+                    </tr>
+                </thead>
+                <tbody id="participantsList">
+                    <tr>
+                        <td colspan="2" class="text-center text-white-50">Waiting for players to join...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/@@microsoft/signalr@8.0.7/dist/browser/signalr.min.js" crossorigin="anonymous"></script>
+    <script src="~/js/poker.js" asp-append-version="true"></script>
+}

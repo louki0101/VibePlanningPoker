@@ -93,6 +93,141 @@ a:hover {
   box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.2);
 }
 
+.dashboard-panel {
+  max-width: 48rem;
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1.5rem;
+  background-color: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+}
+
+.dashboard-validation {
+  margin-bottom: 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(255, 193, 7, 0.45);
+  border-radius: 1rem;
+  background-color: rgba(255, 193, 7, 0.12);
+  color: #ffe69c;
+}
+
+.dashboard-inputs .form-control,
+.poker-room .form-control {
+  min-height: calc(3.5rem + 2px);
+  padding: 0.75rem 1.25rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.dashboard-inputs .form-control::placeholder,
+.poker-room .form-control::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.dashboard-inputs .form-control:hover,
+.dashboard-inputs .form-control:focus,
+.poker-room .form-control:hover,
+.poker-room .form-control:focus {
+  background-color: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.65);
+  color: #fff;
+}
+
+.dashboard-help {
+  font-size: 0.95rem;
+}
+
+.poker-page {
+  max-width: 64rem;
+  margin: 0 auto;
+}
+
+.poker-room-header {
+  margin-bottom: 1.5rem;
+}
+
+.session-chip {
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 0.95rem;
+}
+
+.poker-card {
+  padding: 1.5rem;
+  border-radius: 1.5rem;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.18);
+}
+
+.vote-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.vote-btn {
+  min-width: 4.5rem;
+  min-height: 4rem;
+  border-radius: 1rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.vote-btn.btn-light {
+  box-shadow: 0 0.75rem 1.75rem rgba(255, 255, 255, 0.15);
+}
+
+.poker-room-actions .btn {
+  min-width: 11rem;
+}
+
+.participant-board {
+  text-align: left;
+}
+
+.participant-board .table {
+  margin-bottom: 0;
+  color: #fff;
+}
+
+.participant-board .table > :not(caption) > * > * {
+  padding: 1rem;
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+  background-color: transparent;
+}
+
+.participant-board .table thead th {
+  color: rgba(255, 255, 255, 0.75);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.82rem;
+}
+
+.participant-you {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.5rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background-color: rgba(13, 110, 253, 0.25);
+  color: #dbe8ff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.participant-row-current {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
 .content-page {
   padding: 2rem 1.5rem;
   text-align: left;
@@ -122,5 +257,16 @@ a:hover {
 
   .cover {
     padding: 0 0.5rem;
+  }
+
+  .dashboard-panel,
+  .poker-card {
+    padding: 1.25rem;
+  }
+
+  .poker-room-actions .btn,
+  .vote-btn,
+  .dashboard-panel .btn {
+    width: 100%;
   }
 }

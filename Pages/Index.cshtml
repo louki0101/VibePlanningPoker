@@ -5,12 +5,49 @@
 }
 
 <section>
-    <h1 class="cover-heading">Estimate your next sprint with confidence.</h1>
-    <p class="lead">
-        PlanningPoker is a lightweight ASP.NET Core 10.0 starter site designed for collaborative estimation.
-        It uses Bootstrap from a CDN and is ready to grow into a real-time planning poker experience with htmx and SignalR.
+    <h1 class="cover-heading">Planning Poker</h1>
+    <p class="lead mb-4">
+        Michael's vibe-coded, simple Planning Poker WebSite.
     </p>
-    <p class="lead">
-        <a class="btn btn-lg btn-secondary fw-bold border-white bg-white text-dark" asp-page="/Privacy">Learn more</a>
-    </p>
+
+    <form method="post" class="dashboard-panel mx-auto">
+        <div asp-validation-summary="ModelOnly" class="dashboard-validation text-start @(ViewContext.ViewData.ModelState.IsValid ? "d-none" : null)"></div>
+
+        <div class="dashboard-inputs row g-3 justify-content-center text-start">
+            <div class="col-12 col-md-6">
+                <label asp-for="Nickname" class="form-label fw-semibold">Nickname</label>
+                <input
+                    asp-for="Nickname"
+                    class="form-control form-control-lg"
+                    placeholder="Nickname"
+                    autocomplete="nickname"
+                    maxlength="32" />
+                <span asp-validation-for="Nickname" class="text-warning small d-block mt-2"></span>
+            </div>
+
+            <div class="col-12 col-md-6">
+                <label asp-for="SessionId" class="form-label fw-semibold">SessionID</label>
+                <input
+                    asp-for="SessionId"
+                    class="form-control form-control-lg text-uppercase"
+                    placeholder="ABCDE"
+                    autocomplete="off"
+                    maxlength="5" />
+                <span asp-validation-for="SessionId" class="text-warning small d-block mt-2"></span>
+            </div>
+        </div>
+
+        <div class="d-flex flex-column flex-sm-row align-items-stretch justify-content-center gap-2 mt-4">
+            <button type="submit" asp-page-handler="Create" class="btn btn-lg btn-secondary fw-bold border-white bg-white text-dark">
+                Create Poker Session
+            </button>
+            <button type="submit" asp-page-handler="Join" class="btn btn-lg btn-outline-light fw-bold">
+                Join Poker Session
+            </button>
+        </div>
+
+        <p class="dashboard-help text-white-50 mt-3 mb-0">
+            Enter your nickname to create a room. To join an existing room, enter the 5-character SessionID too.
+        </p>
+    </form>
 </section>
