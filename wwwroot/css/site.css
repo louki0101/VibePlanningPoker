@@ -94,12 +94,18 @@ a:hover {
 }
 
 .dashboard-panel {
-  max-width: 48rem;
   padding: 1.5rem;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 1.5rem;
   background-color: rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(10px);
+}
+
+.dashboard-grid {
+  max-width: 60rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
 }
 
 .dashboard-validation {
@@ -257,6 +263,10 @@ a:hover {
 
   .cover {
     padding: 0 0.5rem;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
   }
 
   .dashboard-panel,

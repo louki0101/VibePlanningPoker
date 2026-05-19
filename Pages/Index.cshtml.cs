@@ -14,10 +14,13 @@ public class IndexModel : PageModel
     }
 
     [BindProperty]
-    public string Nickname { get; set; } = string.Empty;
+    public string? CreateNickname { get; set; }
 
     [BindProperty]
-    public string SessionId { get; set; } = string.Empty;
+    public string? JoinNickname { get; set; }
+
+    [BindProperty]
+    public string? SessionId { get; set; }
 
     public void OnGet()
     {
@@ -26,24 +29,24 @@ public class IndexModel : PageModel
 
     public IActionResult OnPostCreate()
     {
-        Nickname = PokerSessionStore.SanitizeNickname(Nickname);
+        CreateNickname = PokerSessionStore.SanitizeNickname(CreateNickname);
 
-        if (!ValidateNickname())
+        if (!ValidateCreateNickname())
         {
             return Page();
         }
 
         var sessionId = _sessionStore.CreateSession();
 
-        return RedirectToPage("/Poker", new { sessionId, nickname = Nickname });
+        return RedirectToPage("/Poker", new { sessionId, nickname = CreateNickname! });
     }
 
     public IActionResult OnPostJoin()
     {
-        Nickname = PokerSessionStore.SanitizeNickname(Nickname);
+        JoinNickname = PokerSessionStore.SanitizeNickname(JoinNickname);
         SessionId = PokerSessionStore.NormalizeSessionId(SessionId);
 
-        ValidateNickname();
+        ValidateJoinFields();
 
         if (!PokerSessionStore.IsValidSessionId(SessionId))
         {
@@ -59,16 +62,24 @@ public class IndexModel : PageModel
             return Page();
         }
 
-        return RedirectToPage("/Poker", new { sessionId = SessionId, nickname = Nickname });
+        return RedirectToPage("/Poker", new { sessionId = SessionId!, nickname = JoinNickname! });
     }
 
-    private bool ValidateNickname()
+    private bool ValidateCreateNickname()
     {
-        if (string.IsNullOrWhiteSpace(Nickname))
+        if (string.IsNullOrWhiteSpace(CreateNickname))
         {
-            ModelState.AddModelError(nameof(Nickname), "Enter a nickname before creating or joining a session.");
+            ModelState.AddModelError(nameof(CreateNickname), "Enter a nickname before creating a session.");
         }
 
         return ModelState.IsValid;
+    }
+
+    private void ValidateJoinFields()
+    {
+        if (string.IsNullOrWhiteSpace(JoinNickname))
+        {
+            ModelState.AddModelError(nameof(JoinNickname), "Enter a nickname before joining a session.");
+        }
     }
 }
